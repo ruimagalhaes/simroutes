@@ -6,6 +6,8 @@ It fetches real road routes via [OSRM](https://project-osrm.org/) and injects GP
 
 ![Swift](https://img.shields.io/badge/Swift-6.0-orange) ![macOS](https://img.shields.io/badge/macOS-15.0+-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
+![SimRoutes screenshot](screenshot.png)
+
 ## Features
 
 - Interactive map — click to place origin (A) and destination (B)
@@ -14,7 +16,6 @@ It fetches real road routes via [OSRM](https://project-osrm.org/) and injects GP
 - Play, pause, resume, stop, restart controls
 - Live progress tracking
 - Auto-detects booted iOS simulators
-- Standalone Python CLI alternative included
 
 ## Prerequisites
 
@@ -23,13 +24,7 @@ It fetches real road routes via [OSRM](https://project-osrm.org/) and injects GP
 - At least one **iOS Simulator** installed and booted
 - **Internet connection** (for OSRM route fetching)
 
-For the Python CLI only:
-- **Python 3.10+**
-- [uv](https://github.com/astral-sh/uv) (optional, for script runner mode)
-
 ## Getting Started
-
-### macOS App
 
 1. Clone the repository:
    ```bash
@@ -53,33 +48,6 @@ For the Python CLI only:
    - A route will be fetched automatically
    - Press **Start** to begin the simulation
 
-### Python CLI
-
-A standalone script is included for quick use without Xcode GUI:
-
-```bash
-# Basic usage (uses default coordinates in Coimbra, Portugal)
-./simulate_drive.py
-
-# Custom speed and step count
-./simulate_drive.py --speed 50 --steps 200
-
-# Target a specific simulator
-./simulate_drive.py --simulator "iPhone 16 Pro"
-
-# Drive in reverse (B to A)
-./simulate_drive.py --reverse
-```
-
-**CLI Options:**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--speed` | `30` | Driving speed in km/h |
-| `--steps` | `150` | Number of GPS points to simulate |
-| `--simulator` | `iPhone 17 Pro` | Simulator name filter |
-| `--reverse` | off | Drive from B to A |
-
 ## How It Works
 
 1. **Route fetching** — The app calls the public [OSRM API](https://router.project-osrm.org/) to get a real road route between two coordinates, returned as a GeoJSON polyline.
@@ -97,28 +65,27 @@ A standalone script is included for quick use without Xcode GUI:
 
 ```
 simroutes/
-├── SimRoutes/
-│   └── SimRoutes/
-│       ├── SimRoutesApp.swift          # App entry point
-│       ├── ContentView.swift           # Root layout
-│       ├── Models/
-│       │   ├── Simulator.swift         # Simulator device model
-│       │   └── SimulationState.swift   # State machine
-│       ├── ViewModels/
-│       │   └── SimulationViewModel.swift
-│       ├── Views/
-│       │   ├── RouteMapView.swift      # MapKit display
-│       │   ├── ControlsView.swift      # Playback controls
-│       │   ├── StatusBarView.swift     # Status & progress
-│       │   └── SimulatorPickerView.swift
-│       ├── Services/
-│       │   ├── OSRMService.swift       # OSRM route API
-│       │   ├── RouteEngine.swift       # Simulation loop
-│       │   ├── LocationInjector.swift  # xcrun simctl wrapper
-│       │   └── SimulatorService.swift  # Simulator discovery
-│       └── Utilities/
-│           └── GeoMath.swift           # Haversine & interpolation
-└── simulate_drive.py                   # Standalone Python CLI
+└── SimRoutes/
+    └── SimRoutes/
+        ├── SimRoutesApp.swift          # App entry point
+        ├── ContentView.swift           # Root layout
+        ├── Models/
+        │   ├── Simulator.swift         # Simulator device model
+        │   └── SimulationState.swift   # State machine
+        ├── ViewModels/
+        │   └── SimulationViewModel.swift
+        ├── Views/
+        │   ├── RouteMapView.swift      # MapKit display
+        │   ├── ControlsView.swift      # Playback controls
+        │   ├── StatusBarView.swift     # Status & progress
+        │   └── SimulatorPickerView.swift
+        ├── Services/
+        │   ├── OSRMService.swift       # OSRM route API
+        │   ├── RouteEngine.swift       # Simulation loop
+        │   ├── LocationInjector.swift  # xcrun simctl wrapper
+        │   └── SimulatorService.swift  # Simulator discovery
+        └── Utilities/
+            └── GeoMath.swift           # Haversine & interpolation
 ```
 
 ## License
